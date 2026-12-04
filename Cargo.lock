@@ -12,3 +12,17 @@ version = "0.1.0"
 dependencies = [
  "aoc-common",
 ]
+
+[[package]]
+name = "day2part1"
+version = "0.1.0"
+dependencies = [
+ "aoc-common",
+]
+
+[[package]]
+name = "day2part2"
+version = "0.1.0"
+dependencies = [
+ "aoc-common",
+]

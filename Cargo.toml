@@ -1,4 +1,4 @@
 [workspace]
 resolver = "3"
-members = ["common", "days/day1"]
+members = ["common", "days/day1", "days/day2/part1", "days/day2/part2"]
 

@@ -1,26 +1,21 @@
-use std::cmp::Reverse;
 use std::collections::HashMap;
-use std::fs::OpenOptions;
-use std::io::{BufRead, BufReader};
+use std::io::BufRead;
 use std::process::ExitCode;
 
-fn main() -> Result<(), ExitCode> {
-    let input = OpenOptions::new()
-        .read(true)
-        .write(false)
-        .open("./days/day1/data.txt")
-        .map_err(|err| {
-            eprintln!("Failed to read data. Message: `{err}`");
-            ExitCode::from(1)
-        })?;
+use aoc_common::open_data;
 
-    let buf_reader = BufReader::new(input);
+fn main() -> Result<(), ExitCode> {
+    let input = open_data(1)?;
     let mut values = Vec::new();
-    for line in buf_reader.lines() {
+    for line in input.lines() {
         let line = line.map_err(|err| {
             eprintln!("Failed to read line. Message: `{err}`");
             ExitCode::from(1)
         })?;
+
+        if line.is_empty() {
+            continue;
+        }
 
         let trimmed = line.trim();
         let int_value = trimmed.parse::<i32>().map_err(|err| {
@@ -48,7 +43,7 @@ fn main() -> Result<(), ExitCode> {
     for value in value_frequencies.iter().take(3) {
         product_pt2 *= value.0;
     }
-    
+
     eprintln!("Part 1 answer: {product_pt1}");
     eprintln!("Part 2 answer: {product_pt2}");
 
